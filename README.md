@@ -1,5 +1,6 @@
-# elektroXsystem Manager 1.1 TEST
+# elektroXsystem Manager 1.2 TEST
+Przed aktualizacją eksportuj JSON. Podmień index.html, sw.js, manifest.json i README.md w głównym katalogu repozytorium. Zachowaj ikony. Nie publikuj kopii danych.
 
-Podmień index.html, sw.js, manifest.json i README.md w istniejącym repozytorium. Zachowaj ikony. Zrób kopię JSON przed aktualizacją. Otwórz stronę online, odśwież dwukrotnie. Zaloguj się istniejącym kontem Supabase. Sprawdź zapis przykładowego zlecenia, zmianę kwoty, odczyt na drugim urządzeniu i tryb offline.
+Testy: logowanie z zapamiętaniem, ponowne otwarcie, praca offline, automatyczny zapis po STOP i powrocie sieci, konflikt dwóch sesji (ręczny wybór 1/2), usunięcie testowego zlecenia (ręczna synchronizacja i potwierdzenie), ponowny odczyt w czystej sesji. Nie używaj jeszcze danych klientów.
 
-Sesja jest przechowywana wyłącznie w pamięci strony; po zamknięciu trzeba zalogować się ponownie. Licznik jest lokalny; zatrzymaj przed synchronizacją. Usuwanie z chmury wyłączone w pilotażu. Konflikty zatrzymują synchronizację. Nie używaj jeszcze danych rzeczywistych. Adres Supabase i schemat wymagają testu na żywo. Statusy open/done. Czas w ms.
+Nie wymaga zmiany schematu przy istniejącej polityce RLS ALL dla właściciela. Sprawdź uprawnienia DELETE i izolację kont. Sesja i dane są przechowywane lokalnie bez dodatkowego szyfrowania; tylko zaufane urządzenie. Nie otwieraj kilku kart tego samego profilu jednocześnie. Synchronizacja nie jest transakcją wielozleceniową; częściowy zapis może wymagać ponowienia i rozstrzygnięcia konfliktu. Usunięcie jest trwałe, zachowaj kopię. Brak synchronizacji w tle po zamknięciu aplikacji. Test składni JS wykonany; testy integracyjne na rzeczywistej bazie pozostają do wykonania.
